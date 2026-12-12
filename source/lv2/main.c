@@ -179,7 +179,7 @@ int main(){
 	consoleType = xenon_get_console_type();
 
 	printf("\n * Console Type: %s (PVR %08x)\n\n",
-			 (consoleType >= 0 && consoleType <= 8) ? consoleNames[consoleType] : "Unknown",
+			 (consoleType >= REV_XENON && consoleType <= REV_WINCHESTER_MMC) ? consoleNames[consoleType] : "Unknown",
 			 mfspr(287));
 
 #ifndef NO_PRINT_CONFIG
