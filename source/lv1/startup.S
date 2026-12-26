@@ -149,8 +149,18 @@ other_threads_startup:
 	cmplwi  %r3,1
 	beq	1f
 
+	// DD1 (PVR 0x710100) hangs if HID1 bits 10 (en_if_cach)
+	// and 11 (sel_cach_rule) are written while running from SRAM.
+	// HID1 on the other cores is set properly later on by start_from_rom,
+	// which calls init_regs when the cores are running code from RAM
+	mfpvr	%r3
+	srwi	%r3, %r3, 8
+	cmplwi	%r3, 0x7101
+	beq	skip_init_dd1
+
 	bl	init_regs
 	
+skip_init_dd1:	
 	li	%r3,0
 	mtspr	hrmor,%r3
 	sync
