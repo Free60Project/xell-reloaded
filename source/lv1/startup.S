@@ -190,6 +190,12 @@ init_regs:
 	sync
 	isync
 
+	// DD1 (PVR 0x710100) hangs if HID1 is written while running from SRAM
+	mfpvr	%r3
+	srwi	%r3, %r3, 8
+	cmplwi	%r3, 0x7101
+	beq	skip_hid1_dd1
+
 	lis	%r3, 0x9c30
 	ori	%r3,%r3, 0x1040
 	rldicr	%r3, %r3, 32,31
@@ -197,6 +203,7 @@ init_regs:
 	sync
 	isync
 
+skip_hid1_dd1:
 	lis	%r3, 1
 	ori	%r3,%r3, 0x8038
 	rldicr	%r3, %r3, 32,31
