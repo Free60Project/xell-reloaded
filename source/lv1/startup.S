@@ -151,7 +151,7 @@ other_threads_startup:
 
 	// DD1 (PVR 0x710100) hangs if HID1 bits 10 (en_if_cach)
 	// and 11 (sel_cach_rule) are written while running from SRAM.
-	// HID1 on the other cores is set properly by start_from_rom,
+	// HID1 on the other cores is set properly later on by start_from_rom,
 	// which calls init_regs when the cores are running code from RAM
 	mfpvr	%r3
 	srwi	%r3, %r3, 8
